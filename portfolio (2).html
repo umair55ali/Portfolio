@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Umair Ali Channa — Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Clash+Display:wght@600;700&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#05050a;
+  --glass:rgba(255,255,255,0.04);
+  --glass-border:rgba(255,255,255,0.08);
+  --accent:#7c6aff;
+  --accent2:#c084fc;
+  --cyan:#22d3ee;
+  --text:#e2e2f0;
+  --muted:#6b6b8a;
+  --white:#fff;
+  --r:14px;
+  --font-d:'Space Grotesk',sans-serif;
+  --font-b:'Space Grotesk',sans-serif;
+}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:var(--font-b);overflow-x:hidden;line-height:1.7}
+
+/* ── CANVAS BG ── */
+#bg-canvas{position:fixed;top:0;left:0;width:100%;height:100%;z-index:0;pointer-events:none}
+
+/* ── EDIT BAR ── */
+#editBar{
+  position:fixed;top:0;left:0;right:0;
+  background:linear-gradient(90deg,#7c6aff,#c084fc);
+  color:#fff;padding:9px 24px;
+  display:none;align-items:center;justify-content:space-between;
+  z-index:1100;font-size:13px;font-weight:600;gap:12px;
+}
+#editBar.active{display:flex}
+#editBar button{
+  background:rgba(255,255,255,0.2);border:1px solid rgba(255,255,255,0.3);
+  color:#fff;padding:6px 14px;border-radius:7px;cursor:pointer;
+  font-size:12px;font-weight:700;transition:background .2s;
+}
+#editBar button:hover{background:rgba(255,255,255,0.35)}
+#editBar .save-btn{background:#fff;color:#7c6aff}
+
+/* ── NAV ── */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:1000;
+  padding:0 6%;height:68px;
+  display:flex;align-items:center;justify-content:space-between;
+  transition:background .4s,backdrop-filter .4s;
+}
+nav.scrolled{background:rgba(5,5,10,0.8);backdrop-filter:blur(20px);border-bottom:1px solid var(--glass-border)}
+.nav-logo{
+  font-family:var(--font-d);font-size:22px;font-weight:700;
+  color:var(--white);text-decoration:none;letter-spacing:-1px;
+  display:flex;align-items:center;gap:4px;
+}
+.nav-logo .dot{
+  width:8px;height:8px;border-radius:50%;
+  background:linear-gradient(135deg,var(--accent),var(--accent2));
+  display:inline-block;margin-bottom:10px;
+  animation:blink 2s infinite;
+}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
+.nav-links{display:flex;gap:36px;list-style:none}
+.nav-links a{color:var(--muted);text-decoration:none;font-size:14px;font-weight:500;transition:color .2s;position:relative}
+.nav-links a::after{content:'';position:absolute;bottom:-3px;left:0;width:0;height:1.5px;background:var(--accent2);transition:width .3s}
+.nav-links a:hover{color:var(--white)}
+.nav-links a:hover::after{width:100%}
+
+/* ── SECTIONS BASE ── */
+section{position:relative;z-index:1;padding:120px 6%}
+.container{max-width:960px;margin:0 auto}
+
+/* ── HERO ── */
+#hero{
+  min-height:100vh;display:flex;align-items:center;
+  padding-top:68px;
+  background:radial-gradient(ellipse 80% 70% at 50% 40%,rgba(124,106,255,.1) 0%,transparent 65%);
+}
+.hero-inner{max-width:960px;margin:0 auto;position:relative}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:8px;
+  background:var(--glass);border:1px solid var(--glass-border);
+  padding:7px 16px;border-radius:50px;font-size:12px;
+  font-weight:600;letter-spacing:2px;text-transform:uppercase;
+  color:var(--accent2);margin-bottom:28px;
+  animation:fadeUp .8s ease both;
+}
+.badge-dot{width:6px;height:6px;border-radius:50%;background:#22d3ee;animation:blink 1.5s infinite}
+.hero-name{
+  font-size:clamp(52px,9vw,96px);font-weight:700;
+  line-height:1.0;letter-spacing:-3px;
+  color:var(--white);margin-bottom:8px;
+  animation:fadeUp .8s .15s ease both;
+}
+.hero-name .line2{
+  background:linear-gradient(90deg,var(--accent),var(--accent2),var(--cyan));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  background-size:200%;animation:shimmer 4s infinite linear;
+}
+@keyframes shimmer{0%{background-position:0%}100%{background-position:200%}}
+.hero-role{
+  font-size:clamp(16px,2.5vw,22px);color:var(--muted);
+  margin-bottom:28px;font-weight:400;
+  animation:fadeUp .8s .25s ease both;
+}
+.typewriter-wrap{display:inline;color:var(--cyan);font-weight:600}
+#typewriter::after{content:'|';animation:caret 0.7s infinite}
+@keyframes caret{0%,100%{opacity:1}50%{opacity:0}}
+.hero-bio{
+  font-size:17px;color:var(--muted);max-width:500px;
+  margin-bottom:44px;line-height:1.9;
+  animation:fadeUp .8s .35s ease both;
+}
+.hero-actions{display:flex;gap:14px;flex-wrap:wrap;animation:fadeUp .8s .45s ease both}
+.btn-glow{
+  background:linear-gradient(135deg,var(--accent),var(--accent2));
+  color:#fff;padding:14px 32px;border-radius:50px;
+  text-decoration:none;font-weight:700;font-size:15px;
+  transition:transform .2s,box-shadow .2s;border:none;cursor:pointer;
+  box-shadow:0 0 0 rgba(124,106,255,0);display:inline-flex;align-items:center;gap:8px;
+}
+.btn-glow:hover{transform:translateY(-2px);box-shadow:0 8px 30px rgba(124,106,255,.5)}
+.btn-ghost{
+  background:transparent;color:var(--text);padding:14px 32px;
+  border-radius:50px;text-decoration:none;font-weight:600;font-size:15px;
+  border:1px solid var(--glass-border);transition:border-color .2s,color .2s,background .2s;
+  display:inline-flex;align-items:center;gap:8px;
+}
+.btn-ghost:hover{border-color:var(--accent2);color:var(--white);background:rgba(124,106,255,.08)}
+
+/* hero scroll hint */
+.scroll-hint{
+  position:absolute;bottom:-60px;left:50%;transform:translateX(-50%);
+  display:flex;flex-direction:column;align-items:center;gap:6px;
+  color:var(--muted);font-size:12px;letter-spacing:2px;text-transform:uppercase;
+  animation:fadeUp 1s .8s ease both;
+}
+.scroll-line{width:1px;height:40px;background:linear-gradient(to bottom,var(--accent),transparent);animation:scrollPulse 1.5s infinite}
+@keyframes scrollPulse{0%,100%{opacity:.3;transform:scaleY(1)}50%{opacity:1;transform:scaleY(1.2)}}
+
+/* ── SECTION HEADER ── */
+.s-eyebrow{font-size:11px;font-weight:700;letter-spacing:4px;text-transform:uppercase;color:var(--accent2);margin-bottom:12px}
+.s-title{font-size:clamp(32px,5vw,52px);font-weight:700;color:var(--white);line-height:1.05;letter-spacing:-1.5px;margin-bottom:14px}
+.s-desc{color:var(--muted);font-size:16px;max-width:500px;margin-bottom:60px}
+.divider{height:1px;background:linear-gradient(90deg,var(--accent),transparent);opacity:.3;margin-bottom:60px}
+
+/* ── ABOUT ── */
+#about{background:linear-gradient(180deg,transparent,rgba(124,106,255,.04),transparent)}
+.about-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:70px;align-items:start}
+.about-text p{color:var(--muted);font-size:16px;line-height:1.9;margin-bottom:18px}
+.about-stats{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:28px}
+.stat-box{
+  background:var(--glass);border:1px solid var(--glass-border);
+  border-radius:var(--r);padding:20px;text-align:center;
+  transition:border-color .3s,transform .3s;
+}
+.stat-box:hover{border-color:rgba(124,106,255,.4);transform:translateY(-2px)}
+.stat-num{font-size:32px;font-weight:700;color:var(--white);line-height:1}
+.stat-num span{font-size:18px;color:var(--accent2)}
+.stat-lbl{font-size:12px;color:var(--muted);margin-top:4px;letter-spacing:.5px}
+.meta-list{display:flex;flex-direction:column;gap:0}
+.meta-row{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:14px 0;border-bottom:1px solid var(--glass-border);font-size:14px;
+}
+.meta-row .lbl{color:var(--muted);font-weight:500}
+.meta-row .val{color:var(--white);font-weight:600}
+.resume-btn{
+  display:inline-flex;align-items:center;gap:8px;margin-top:24px;
+  background:var(--glass);border:1px solid var(--glass-border);
+  color:var(--text);padding:12px 22px;border-radius:50px;
+  font-size:14px;font-weight:600;text-decoration:none;
+  transition:border-color .2s,color .2s,background .2s;cursor:pointer;
+}
+.resume-btn:hover{border-color:var(--accent2);color:var(--white);background:rgba(124,106,255,.1)}
+
+/* ── SKILLS ── */
+.skills-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:14px}
+.skill-card{
+  background:var(--glass);border:1px solid var(--glass-border);
+  border-radius:var(--r);padding:24px 20px;
+  transition:border-color .3s,transform .3s,box-shadow .3s;
+  position:relative;overflow:hidden;
+}
+.skill-card::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,var(--accent),var(--accent2));
+  transform:scaleX(0);transform-origin:left;transition:transform .4s;
+}
+.skill-card:hover::before{transform:scaleX(1)}
+.skill-card:hover{border-color:rgba(124,106,255,.35);transform:translateY(-3px);box-shadow:0 12px 40px rgba(124,106,255,.12)}
+.sk-icon{font-size:28px;margin-bottom:12px}
+.sk-name{font-weight:700;font-size:15px;color:var(--white);margin-bottom:4px}
+.sk-level{font-size:11px;color:var(--accent2);font-weight:600;letter-spacing:1px;text-transform:uppercase;margin-bottom:12px}
+.sk-bar{height:3px;background:rgba(255,255,255,.08);border-radius:2px}
+.sk-fill{height:100%;border-radius:2px;background:linear-gradient(90deg,var(--accent),var(--accent2));transition:width 1.2s cubic-bezier(.4,0,.2,1)}
+
+/* ── PROJECTS ── */
+#projects{background:linear-gradient(180deg,transparent,rgba(192,132,252,.04),transparent)}
+.projects-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:20px}
+.project-card{
+  background:var(--glass);border:1px solid var(--glass-border);
+  border-radius:var(--r);padding:32px 28px;
+  display:flex;flex-direction:column;gap:10px;
+  transition:border-color .3s,transform .3s,box-shadow .3s;
+  position:relative;overflow:hidden;
+}
+.project-card::after{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(135deg,rgba(124,106,255,.06),transparent);
+  opacity:0;transition:opacity .3s;
+}
+.project-card:hover::after{opacity:1}
+.project-card:hover{border-color:rgba(124,106,255,.4);transform:translateY(-4px);box-shadow:0 20px 60px rgba(0,0,0,.4)}
+.p-tag{
+  font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;
+  color:var(--accent2);background:rgba(192,132,252,.1);
+  border:1px solid rgba(192,132,252,.2);padding:4px 10px;border-radius:50px;
+  display:inline-block;width:fit-content;
+}
+.p-title{font-size:22px;font-weight:700;color:var(--white);line-height:1.2}
+.p-desc{color:var(--muted);font-size:14px;line-height:1.75;flex:1}
+.p-links{display:flex;gap:10px;margin-top:8px}
+.p-link{
+  font-size:13px;font-weight:600;color:var(--text);
+  text-decoration:none;border:1px solid var(--glass-border);
+  padding:6px 14px;border-radius:7px;
+  transition:border-color .2s,color .2s;display:flex;align-items:center;gap:5px;
+}
+.p-link:hover{border-color:var(--accent2);color:var(--white)}
+
+/* ── CONTACT ── */
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:start}
+.c-info{display:flex;flex-direction:column;gap:16px}
+.c-item{
+  display:flex;align-items:center;gap:14px;
+  background:var(--glass);border:1px solid var(--glass-border);
+  border-radius:var(--r);padding:18px 20px;
+  transition:border-color .3s;
+}
+.c-item:hover{border-color:rgba(124,106,255,.35)}
+.c-icon{font-size:20px;width:44px;height:44px;background:rgba(124,106,255,.12);border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.c-lbl{font-size:11px;color:var(--muted);font-weight:600;letter-spacing:.5px;text-transform:uppercase}
+.c-val{font-size:15px;color:var(--white);font-weight:600}
+.social-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.soc-link{
+  display:flex;align-items:center;gap:7px;
+  background:var(--glass);border:1px solid var(--glass-border);
+  color:var(--text);text-decoration:none;
+  padding:10px 18px;border-radius:50px;font-size:13px;font-weight:600;
+  transition:border-color .2s,color .2s,background .2s;
+}
+.soc-link:hover{border-color:var(--accent2);color:var(--white);background:rgba(124,106,255,.08)}
+.contact-form{display:flex;flex-direction:column;gap:12px}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.cf-input,.cf-textarea{
+  width:100%;background:var(--glass);border:1px solid var(--glass-border);
+  color:var(--text);padding:13px 16px;border-radius:10px;font-size:15px;
+  font-family:var(--font-b);transition:border-color .2s,background .2s;resize:vertical;
+}
+.cf-input:focus,.cf-textarea:focus{outline:none;border-color:rgba(124,106,255,.6);background:rgba(124,106,255,.05)}
+.cf-input::placeholder,.cf-textarea::placeholder{color:var(--muted)}
+.cf-textarea{min-height:130px}
+
+/* ── FOOTER ── */
+footer{
+  position:relative;z-index:1;text-align:center;padding:32px 6%;
+  border-top:1px solid var(--glass-border);color:var(--muted);font-size:14px;
+}
+
+/* ── ANIMATIONS ── */
+@keyframes fadeUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s ease}
+.reveal.visible{opacity:1;transform:none}
+
+/* ── ADD BUTTONS (edit mode) ── */
+.add-btn{
+  display:none;background:transparent;
+  border:1.5px dashed rgba(124,106,255,.5);color:var(--accent2);
+  padding:12px 24px;border-radius:var(--r);cursor:pointer;font-size:14px;
+  font-weight:700;margin-top:20px;transition:background .2s;width:100%;
+}
+.add-btn:hover{background:rgba(124,106,255,.08)}
+body.edit-mode .add-btn{display:block}
+[contenteditable="true"]{outline:2px dashed rgba(124,106,255,.6);outline-offset:3px;border-radius:4px;cursor:text;min-width:10px}
+[contenteditable="true"]:focus{outline:2px solid var(--accent);background:rgba(124,106,255,.07)}
+body:not(.edit-mode) [contenteditable]{outline:none;cursor:default;background:transparent}
+
+/* ── FLOAT EDIT BTN ── */
+#floatBtn{
+  position:fixed;bottom:30px;right:30px;z-index:999;
+  background:linear-gradient(135deg,var(--accent),var(--accent2));
+  color:#fff;border:none;padding:14px 24px;border-radius:50px;
+  font-size:14px;font-weight:700;cursor:pointer;
+  box-shadow:0 6px 28px rgba(124,106,255,.5);
+  transition:transform .2s,box-shadow .2s;
+}
+#floatBtn:hover{transform:translateY(-2px);box-shadow:0 10px 36px rgba(124,106,255,.65)}
+
+/* ── TOAST ── */
+#toast{
+  position:fixed;bottom:36px;left:50%;transform:translateX(-50%);
+  background:linear-gradient(135deg,#22c55e,#16a34a);color:#fff;
+  padding:12px 28px;border-radius:50px;font-weight:700;font-size:14px;
+  opacity:0;pointer-events:none;transition:opacity .3s;z-index:9999;
+  box-shadow:0 4px 20px rgba(34,197,94,.4);
+}
+#toast.show{opacity:1}
+
+/* DELETE BTNS */
+.del-btn{display:none;background:transparent;border:1px solid rgba(255,77,77,.4);color:#ff6b6b;padding:4px 10px;border-radius:6px;cursor:pointer;font-size:11px;margin-top:10px}
+body.edit-mode .del-btn{display:inline-block}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+  nav{height:60px}
+  .nav-links{display:none}
+  .about-grid,.contact-grid{grid-template-columns:1fr;gap:36px}
+  .form-row{grid-template-columns:1fr}
+  section{padding:80px 5%}
+}
+</style>
+</head>
+<body>
+
+<canvas id="bg-canvas"></canvas>
+
+<!-- EDIT BAR -->
+<div id="editBar">
+  <div style="display:flex;align-items:center;gap:8px">✏️ <span>Edit Mode — click any text to edit</span></div>
+  <div style="display:flex;gap:8px">
+    <button onclick="addSkill()">+ Skill</button>
+    <button onclick="addProject()">+ Project</button>
+    <button class="save-btn" onclick="savePortfolio()">💾 Save</button>
+    <button onclick="toggleEdit()">✅ Done</button>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="#hero" class="nav-logo">UAC <span class="dot"></span></a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-inner">
+    <div class="hero-badge"><span class="badge-dot"></span> Available for Freelance</div>
+    <h1 class="hero-name">
+      <span contenteditable="false" data-key="heroFirst">Umair Ali</span><br>
+      <span class="line2" contenteditable="false" data-key="heroLast">Channa.</span>
+    </h1>
+    <p class="hero-role">
+      <span contenteditable="false" data-key="heroRole">I build </span>
+      <span class="typewriter-wrap"><span id="typewriter"></span></span>
+    </p>
+    <p class="hero-bio" contenteditable="false" data-key="heroBio">
+      Crafting clean, fast, and beautiful digital experiences. Turning ideas into powerful web products with sharp design and solid code.
+    </p>
+    <div class="hero-actions">
+      <a href="#projects" class="btn-glow">View My Work →</a>
+      <a href="#contact" class="btn-ghost">Get In Touch</a>
+    </div>
+    <div class="scroll-hint">
+      <span>Scroll</span>
+      <div class="scroll-line"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="container reveal">
+    <p class="s-eyebrow">Who I am</p>
+    <h2 class="s-title">About Me</h2>
+    <div class="divider"></div>
+    <div class="about-grid">
+      <div>
+        <div class="about-stats">
+          <div class="stat-box reveal"><div class="stat-num" contenteditable="false" data-key="statProjects">12<span>+</span></div><div class="stat-lbl">Projects Done</div></div>
+          <div class="stat-box reveal"><div class="stat-num" contenteditable="false" data-key="statYears">3<span>+</span></div><div class="stat-lbl">Years Experience</div></div>
+          <div class="stat-box reveal"><div class="stat-num" contenteditable="false" data-key="statClients">8<span>+</span></div><div class="stat-lbl">Happy Clients</div></div>
+          <div class="stat-box reveal"><div class="stat-num" contenteditable="false" data-key="statTech">10<span>+</span></div><div class="stat-lbl">Technologies</div></div>
+        </div>
+        <p contenteditable="false" data-key="aboutP1" style="color:var(--muted);font-size:16px;line-height:1.9;margin-bottom:14px">
+          Hi! I'm Umair Ali Channa, a passionate Web Developer & Designer from Pakistan. I love creating websites that are not only functional but visually stunning.
+        </p>
+        <p contenteditable="false" data-key="aboutP2" style="color:var(--muted);font-size:16px;line-height:1.9">
+          I specialize in frontend development, UI/UX design, and seamless user experiences. Great design is invisible — it just works.
+        </p>
+        <a class="resume-btn" id="resumeBtn" href="#">📄 Download Resume</a>
+        <input type="file" id="resumeFile" accept=".pdf" style="display:none" onchange="handleResumeUpload(event)"/>
+      </div>
+      <div>
+        <div class="meta-list">
+          <div class="meta-row"><span class="lbl">Name</span><span class="val" contenteditable="false" data-key="metaName">Umair Ali Channa</span></div>
+          <div class="meta-row"><span class="lbl">Location</span><span class="val" contenteditable="false" data-key="metaLocation">Pakistan 🇵🇰</span></div>
+          <div class="meta-row"><span class="lbl">Email</span><span class="val" contenteditable="false" data-key="metaEmail">your@email.com</span></div>
+          <div class="meta-row"><span class="lbl">Phone</span><span class="val" contenteditable="false" data-key="metaPhone">+92 000 0000000</span></div>
+          <div class="meta-row"><span class="lbl">Freelance</span><span class="val" contenteditable="false" data-key="metaStatus">Available ✅</span></div>
+          <div class="meta-row"><span class="lbl">Languages</span><span class="val" contenteditable="false" data-key="metaLangs">Urdu, English</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="container reveal">
+    <p class="s-eyebrow">What I know</p>
+    <h2 class="s-title">Skills</h2>
+    <p class="s-desc" contenteditable="false" data-key="skillsDesc">Technologies and tools I work with to bring ideas to life.</p>
+    <div class="skills-grid" id="skillsGrid"></div>
+    <button class="add-btn" onclick="addSkill()">+ Add New Skill</button>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="container reveal">
+    <p class="s-eyebrow">What I've built</p>
+    <h2 class="s-title">Projects</h2>
+    <p class="s-desc" contenteditable="false" data-key="projDesc">A selection of my recent work — each one a new challenge solved.</p>
+    <div class="projects-grid" id="projectsGrid"></div>
+    <button class="add-btn" onclick="addProject()">+ Add New Project</button>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="container reveal">
+    <p class="s-eyebrow">Let's collaborate</p>
+    <h2 class="s-title">Get In Touch</h2>
+    <div class="divider"></div>
+    <div class="contact-grid">
+      <div>
+        <div class="c-info">
+          <div class="c-item"><div class="c-icon">📧</div><div><div class="c-lbl">Email</div><div class="c-val" contenteditable="false" data-key="cEmail">your@email.com</div></div></div>
+          <div class="c-item"><div class="c-icon">📞</div><div><div class="c-lbl">Phone</div><div class="c-val" contenteditable="false" data-key="cPhone">+92 000 0000000</div></div></div>
+          <div class="c-item"><div class="c-icon">📍</div><div><div class="c-lbl">Location</div><div class="c-val" contenteditable="false" data-key="cLoc">Pakistan</div></div></div>
+        </div>
+        <div class="social-row">
+          <a href="#" class="soc-link" id="slGH" onclick="editSocial(event,'GitHub')">🐙 GitHub</a>
+          <a href="#" class="soc-link" id="slLI" onclick="editSocial(event,'LinkedIn')">💼 LinkedIn</a>
+          <a href="#" class="soc-link" id="slIG" onclick="editSocial(event,'Instagram')">📸 Instagram</a>
+          <a href="#" class="soc-link" id="slWA" onclick="editSocial(event,'WhatsApp')">💬 WhatsApp</a>
+        </div>
+      </div>
+      <div class="contact-form">
+        <div class="form-row">
+          <input class="cf-input" type="text" placeholder="Your Name"/>
+          <input class="cf-input" type="email" placeholder="Your Email"/>
+        </div>
+        <input class="cf-input" type="text" placeholder="Subject"/>
+        <textarea class="cf-textarea" placeholder="Your message..."></textarea>
+        <button class="btn-glow" style="justify-content:center" onclick="alert('Connect this form to EmailJS or Formspree to receive messages!')">Send Message →</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>© <span id="yr"></span> <span contenteditable="false" data-key="footerName">Umair Ali Channa</span> — Designed & Built with ❤️ in Pakistan</p>
+</footer>
+
+<div id="toast">✅ Saved!</div>
+<button id="floatBtn" onclick="toggleEdit()">✏️ Edit Portfolio</button>
+
+<script>
+// ── PARTICLE CANVAS ──
+const canvas = document.getElementById('bg-canvas');
+const ctx = canvas.getContext('2d');
+let W, H, particles = [];
+
+function resize(){W=canvas.width=window.innerWidth;H=canvas.height=window.innerHeight}
+resize(); window.addEventListener('resize',resize);
+
+function Particle(){
+  this.x=Math.random()*W; this.y=Math.random()*H;
+  this.r=Math.random()*1.4+.3;
+  this.vx=(Math.random()-.5)*.25; this.vy=(Math.random()-.5)*.25;
+  this.alpha=Math.random()*.4+.1;
+  this.color=Math.random()>.5?'124,106,255':'192,132,252';
+}
+for(let i=0;i<90;i++) particles.push(new Particle());
+
+// Mouse parallax
+let mx=W/2, my=H/2;
+window.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY});
+
+function drawParticles(){
+  ctx.clearRect(0,0,W,H);
+  particles.forEach((p,i)=>{
+    p.x+=p.vx; p.y+=p.vy;
+    if(p.x<0||p.x>W) p.vx*=-1;
+    if(p.y<0||p.y>H) p.vy*=-1;
+    ctx.beginPath();
+    ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+    ctx.fillStyle=`rgba(${p.color},${p.alpha})`;
+    ctx.fill();
+    // connect nearby
+    particles.slice(i+1).forEach(q=>{
+      const d=Math.hypot(p.x-q.x,p.y-q.y);
+      if(d<100){
+        ctx.beginPath();
+        ctx.moveTo(p.x,p.y); ctx.lineTo(q.x,q.y);
+        ctx.strokeStyle=`rgba(124,106,255,${.08*(1-d/100)})`;
+        ctx.lineWidth=.5; ctx.stroke();
+      }
+    });
+  });
+  requestAnimationFrame(drawParticles);
+}
+drawParticles();
+
+// ── TYPEWRITER ──
+const words=['stunning websites.','beautiful UIs.','user experiences.','web applications.'];
+let wi=0,ci=0,deleting=false;
+function type(){
+  const el=document.getElementById('typewriter');
+  const w=words[wi];
+  el.textContent=deleting?w.slice(0,ci--):w.slice(0,ci++);
+  if(!deleting&&ci>w.length){setTimeout(()=>{deleting=true},1600);setTimeout(type,120);return}
+  if(deleting&&ci<0){deleting=false;wi=(wi+1)%words.length;setTimeout(type,400);return}
+  setTimeout(type,deleting?50:80);
+}
+type();
+
+// ── NAV SCROLL ──
+window.addEventListener('scroll',()=>{
+  document.getElementById('nav').classList.toggle('scrolled',scrollY>50);
+});
+
+// ── SCROLL REVEAL ──
+const io=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible')});
+},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+// ── DATA ──
+let data={
+  skills:[
+    {icon:'🌐',name:'HTML & CSS',level:'Expert',pct:95},
+    {icon:'⚡',name:'JavaScript',level:'Advanced',pct:85},
+    {icon:'⚛️',name:'React.js',level:'Advanced',pct:80},
+    {icon:'🎨',name:'UI/UX Design',level:'Advanced',pct:82},
+    {icon:'🟦',name:'Figma',level:'Intermediate',pct:72},
+    {icon:'🐍',name:'Python',level:'Intermediate',pct:65},
+    {icon:'🗄️',name:'Node.js',level:'Intermediate',pct:68},
+    {icon:'📱',name:'Responsive Design',level:'Expert',pct:92},
+  ],
+  projects:[
+    {tag:'Web App',title:'Project One',desc:'A modern web application with clean UI and smooth user experience. Built with React and Node.js.',live:'#',code:'#'},
+    {tag:'Design',title:'Project Two',desc:'Full brand identity and website design for a startup. Focused on minimalism and conversion.',live:'#',code:'#'},
+    {tag:'Frontend',title:'Project Three',desc:'Responsive e-commerce frontend with cart, filtering, and a smooth checkout flow.',live:'#',code:'#'},
+  ]
+};
+
+function loadData(){try{const s=localStorage.getItem('uac2');if(s)data={...data,...JSON.parse(s)}}catch(e){}}
+
+// ── RENDER SKILLS ──
+function renderSkills(){
+  document.getElementById('skillsGrid').innerHTML=data.skills.map((s,i)=>`
+    <div class="skill-card reveal">
+      <div class="sk-icon">${s.icon}</div>
+      <div class="sk-name" contenteditable="false" data-si="${i}" data-f="name">${s.name}</div>
+      <div class="sk-level" contenteditable="false" data-si="${i}" data-f="level">${s.level}</div>
+      <div class="sk-bar"><div class="sk-fill" style="width:0%" data-pct="${s.pct}"></div></div>
+      <button class="del-btn" onclick="delSkill(${i})">🗑 Remove</button>
+    </div>`).join('');
+  // animate bars on scroll
+  document.querySelectorAll('.sk-fill').forEach(bar=>{
+    const ob=new IntersectionObserver(([e])=>{if(e.isIntersecting){bar.style.width=bar.dataset.pct+'%';ob.disconnect()}});
+    ob.observe(bar);
+  });
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+  applyEditMode();
+}
+
+// ── RENDER PROJECTS ──
+function renderProjects(){
+  document.getElementById('projectsGrid').innerHTML=data.projects.map((p,i)=>`
+    <div class="project-card reveal">
+      <div class="p-tag" contenteditable="false" data-pi="${i}" data-f="tag">${p.tag}</div>
+      <div class="p-title" contenteditable="false" data-pi="${i}" data-f="title">${p.title}</div>
+      <div class="p-desc" contenteditable="false" data-pi="${i}" data-f="desc">${p.desc}</div>
+      <div class="p-links">
+        <a href="${p.live}" class="p-link" target="_blank">🔗 Live Demo</a>
+        <a href="${p.code}" class="p-link" target="_blank">💻 Source</a>
+      </div>
+      <button class="del-btn" onclick="delProj(${i})">🗑 Remove</button>
+    </div>`).join('');
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+  applyEditMode();
+}
+
+// ── PASSWORD PROTECTION ──
+const EDIT_PASSWORD = 'Password@2025';
+let editUnlocked = false;
+
+function checkPassword(){
+  if(editUnlocked) return true;
+  const entered = prompt('🔐 Enter password to edit portfolio:');
+  if(entered === EDIT_PASSWORD){
+    editUnlocked = true;
+    return true;
+  } else if(entered !== null){
+    alert('❌ Wrong password!');
+  }
+  return false;
+}
+
+// ── EDIT MODE ──
+let editMode=false;
+function toggleEdit(){
+  if(!editMode){
+    if(!checkPassword()) return; // block if wrong password
+  }
+  editMode=!editMode;
+  applyEditMode();
+  document.getElementById('floatBtn').textContent=editMode?'👁 Preview':'✏️ Edit Portfolio';
+  document.getElementById('editBar').classList.toggle('active',editMode);
+  document.getElementById('nav').style.top=editMode?'38px':'0';
+  if(!editMode){ savePortfolio(); editUnlocked=false; } // lock again after done
+}
+function applyEditMode(){
+  document.body.classList.toggle('edit-mode',editMode);
+  document.querySelectorAll('[contenteditable]').forEach(el=>el.setAttribute('contenteditable',editMode));
+}
+
+// ── SAVE ──
+function savePortfolio(){
+  document.querySelectorAll('[data-key]').forEach(el=>localStorage.setItem('uac_k_'+el.dataset.key,el.innerText.trim()));
+  document.querySelectorAll('[data-si]').forEach(el=>{const i=+el.dataset.si;if(data.skills[i])data.skills[i][el.dataset.f]=el.innerText.trim()});
+  document.querySelectorAll('[data-pi]').forEach(el=>{const i=+el.dataset.pi;if(data.projects[i])data.projects[i][el.dataset.f]=el.innerText.trim()});
+  localStorage.setItem('uac2',JSON.stringify(data));
+  const t=document.getElementById('toast');t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2400);
+}
+
+function restoreKeys(){document.querySelectorAll('[data-key]').forEach(el=>{const v=localStorage.getItem('uac_k_'+el.dataset.key);if(v)el.innerText=v})}
+
+// ── ADD/DELETE ──
+function addSkill(){
+  const name=prompt('Skill name?');if(!name)return;
+  const level=prompt('Level? (Beginner/Intermediate/Advanced/Expert)')||'Intermediate';
+  const pct=+prompt('Progress % (0–100)?')||60;
+  const icons=['💡','🔧','🎯','🔥','⭐','🚀','🛠️','📐','🔑','🌟'];
+  data.skills.push({icon:icons[Math.floor(Math.random()*icons.length)],name,level,pct});
+  renderSkills();
+}
+function delSkill(i){if(!confirm('Remove?'))return;data.skills.splice(i,1);renderSkills()}
+
+function addProject(){
+  const title=prompt('Project title?');if(!title)return;
+  const tag=prompt('Tag?')||'Project';
+  const desc=prompt('Description?')||'A great project.';
+  const live=prompt('Live URL?')||'#';
+  const code=prompt('GitHub URL?')||'#';
+  data.projects.push({tag,title,desc,live,code});
+  renderProjects();
+}
+function delProj(i){if(!confirm('Remove?'))return;data.projects.splice(i,1);renderProjects()}
+
+// ── SOCIAL ──
+function editSocial(e,name){
+  if(!editMode)return;
+  e.preventDefault();
+  const link=e.currentTarget;
+  const url=prompt(`Enter ${name} URL:`,link.href==='#'?'https://':link.href);
+  if(url)link.href=url;
+}
+
+// ── RESUME ──
+document.getElementById('resumeBtn').addEventListener('click',function(e){
+  if(editMode){e.preventDefault();document.getElementById('resumeFile').click()}
+});
+function handleResumeUpload(e){
+  const f=e.target.files[0];if(!f)return;
+  const btn=document.getElementById('resumeBtn');
+  btn.href=URL.createObjectURL(f);btn.download=f.name;
+  btn.textContent='📄 '+f.name;
+  savePortfolio();
+}
+
+// ── HIDE EDIT BUTTON (only owner knows to press Ctrl+Shift+E) ──
+document.getElementById('floatBtn').style.display='none';
+document.addEventListener('keydown',function(e){
+  if(e.ctrlKey && e.shiftKey && e.key==='E'){
+    const btn=document.getElementById('floatBtn');
+    btn.style.display=btn.style.display==='none'?'block':'none';
+  }
+});
+
+// ── INIT ──
+document.getElementById('yr').textContent=new Date().getFullYear();
+loadData(); renderSkills(); renderProjects(); restoreKeys();
+</script>
+</body>
+</html>
